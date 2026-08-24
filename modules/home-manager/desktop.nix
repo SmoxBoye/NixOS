@@ -10,7 +10,7 @@
     pear-desktop
     easyeffects
     qpwgraph
-    blender
+    # blender
     signal-desktop
 
     # Essential applications referenced in keybinds
@@ -47,6 +47,7 @@
     jq
 
     protonplus
+    protonup-qt
 
     zip
     unzip
@@ -66,7 +67,7 @@
     ardour
     cbonsai
 
-    qgis
+    # qgis
 
     ffmpeg-full
     ckan
@@ -77,6 +78,8 @@
     wget
 
     taskwarrior3
+
+    libreoffice
   ];
 
   services.udiskie = {

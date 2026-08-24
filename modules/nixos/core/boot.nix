@@ -30,5 +30,5 @@
   # Use latest kernel.
   # nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
   # boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto-x86_64-v3;
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_0;
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_1;
 }

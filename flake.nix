@@ -24,7 +24,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprnix.url = "github:hyprwm/hyprnix";
+    hyprnix = {
+      url = "github:hyprwm/hyprnix";
+      inputs.aquamarine.url = "github:hyprwm/aquamarine/v0.13.0";
+    };
 
     myna = {
       url = "github:smoxboye/myna";

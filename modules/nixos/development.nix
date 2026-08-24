@@ -18,5 +18,4 @@
     ];
   };
 
-  nixpkgs.config.cudaSupport = true;
 }

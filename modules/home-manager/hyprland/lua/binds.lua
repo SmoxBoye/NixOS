@@ -35,7 +35,9 @@ bind_dispatch(mainMod, "F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 bind_dispatch(mainMod, "W", hl.dsp.window.float({ action = "toggle" }))
 bind_exec(mainMod, "B", "firefox")
 bind_exec(mainMod, "G", "myna")
-bind_exec(mainMod, "P", "hyprctl dispatch dpms off && sleep 2 && hyprctl dispatch dpms on")
+    
+bind_dispatch(mainMod, "P", hl.dsp.dpms({ action = "disable" }))
+bind_dispatch(mainMod, "O", hl.dsp.dpms({ action = "disable" }))
 
 -- Screenshots
 bind_exec("", "Print", "grimblast copy area")

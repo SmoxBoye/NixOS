@@ -3,6 +3,9 @@
   # Enable OpenGL
   hardware.graphics = {
     enable = true;
+    extraPackages = with pkgs; [
+      libva-vdpau-driver
+    ];
   };
 
   # Load nvidia driver for Xorg and Wayland

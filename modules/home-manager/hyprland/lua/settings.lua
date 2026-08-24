@@ -65,10 +65,10 @@ hl.monitor({
 })
 hl.monitor({
   output = "HDMI-A-1",
-  mode = "3840x2160@120",
+  mode = "3840x2160@144",
   position = "0x0",
   scale = "1.0",
-  vrr = 1,
+  vrr = 2,
 })
 hl.monitor({
   output = "DP-2",

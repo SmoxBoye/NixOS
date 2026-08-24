@@ -28,5 +28,6 @@
     ./modules/home-manager/myna.nix
     # ./modules/home-manager/OpenComposite.nix
     ./modules/home-manager/nixcord.nix
+    ./modules/home-manager/zellij/zellij.nix
   ];
 }

@@ -29,6 +29,7 @@
     };
 
     extraPackages = with pkgs; [ mangohud ];
+    extraCompatPackages = with pkgs; [ proton-ge-bin ];
   };
 
   programs.gamemode = {
@@ -78,6 +79,14 @@
         "space"
         "ksp"
       ];
+    })
+
+    (heroic.override {
+      extraPkgs =
+        pkgs': with pkgs'; [
+          gamescope
+          gamemode
+        ];
     })
   ];
   # services.monado = {

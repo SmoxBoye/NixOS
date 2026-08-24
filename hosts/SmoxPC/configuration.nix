@@ -143,6 +143,7 @@
       "wheel"
       "video" # Needed for brightness control and screen capture
       "input" # Needed for input device access in Wayland
+      "kvm" # Android Studio
     ];
   };
 

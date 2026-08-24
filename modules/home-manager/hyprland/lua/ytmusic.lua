@@ -19,11 +19,11 @@ function YTMusic.playpause()
 end
 
 function YTMusic.next()
-  return hl.dsp.exec_cmd("playerctl -p next")
+  return hl.dsp.exec_cmd("playerctl -p YoutubeMusic next")
 end
 
 function YTMusic.previous()
-  return hl.dsp.exec_cmd("playerctl -p previous")
+  return hl.dsp.exec_cmd("playerctl -p YoutubeMusic previous")
 end
 
 function YTMusic.volumeup()

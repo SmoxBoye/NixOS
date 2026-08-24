@@ -24,6 +24,9 @@
     ripgrep
 
     llama-cpp
+
+    android-studio
+    android-tools
   ];
 
   # Clone dotfiles repo to home directory
