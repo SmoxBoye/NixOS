@@ -73,12 +73,11 @@
     XDG_SESSION_TYPE = "wayland";
     XDG_SESSION_DESKTOP = "Hyprland";
     # NVIDIA Wayland specific
-    GBM_BACKEND = "nvidia-drm";
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
     LIBVA_DRIVER_NAME = "nvidia";
+    NVD_BACKEND = "direct";
     __GL_GSYNC_ALLOWED = "1";
     __GL_VRR_ALLOWED = "1";
-    WLR_DRM_NO_ATOMIC = "1";
     # Hyprland
     # WLR_NO_HARDWARE_CURSORS = "1";
     XCURSOR_THEME = "rose-pine-hyprcursor";
