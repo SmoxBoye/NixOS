@@ -4,7 +4,10 @@
   # home.packages = with pkgs; [
   # ];
 
-  programs.yazi.enable = true;
+  programs.yazi = {
+    enable = true;
+    shellWrapperName = "y";
+  };
   programs.kitty = {
     enable = true;
     settings = {

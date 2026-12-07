@@ -8,7 +8,6 @@
     obsidian
     fastfetch
     pear-desktop
-    easyeffects
     qpwgraph
     # blender
     signal-desktop
@@ -19,7 +18,6 @@
     # Hyprland ecosystem
     grimblast
     slurp
-    swaynotificationcenter
     rofi
     awww
     wlogout
@@ -29,7 +27,6 @@
     networkmanagerapplet
 
     # System tray utilities
-    power-profiles-daemon
     brightnessctl
 
     # Fonts
@@ -101,11 +98,6 @@
   programs.zoxide = {
     enable = true;
     enableBashIntegration = true;
-  };
-
-  programs.yazi = {
-    enable = true;
-    shellWrapperName = "y";
   };
 
   services.easyeffects = {
