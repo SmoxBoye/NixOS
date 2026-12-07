@@ -51,7 +51,7 @@
 
   services.ratbagd.enable = true;
   hardware.logitech.wireless.enable = true;
-  services.solaar.enable = true;
+  programs.solaar.enable = true;
   environment.systemPackages = with pkgs; [
     mangohud
     gamemode
@@ -95,7 +95,7 @@
   # };
 
   services.sunshine = {
-    enable = true;
+    enable = false;
     autoStart = false;
     capSysAdmin = true; # only needed for Wayland -- omit this when using with Xorg
     openFirewall = true;

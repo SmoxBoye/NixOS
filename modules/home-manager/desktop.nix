@@ -58,7 +58,7 @@
     dconf
     # pureref
 
-    qalculate-gtk
+    kdePackages.kcalc
 
     btop
 
@@ -80,6 +80,11 @@
     taskwarrior3
 
     libreoffice
+
+    r2modman
+    # audacity
+
+    faugus-launcher
   ];
 
   services.udiskie = {
@@ -108,5 +113,10 @@
     enable = true;
     preset = "Discord";
   };
+
+  # Managed by systemd (the packaged unit is D-Bus activated); don't also
+  # launch it from Hyprland's exec-once or the unit fails with
+  # "An instance of SwayNotificationCenter is already running!".
+  services.swaync.enable = true;
 
 }

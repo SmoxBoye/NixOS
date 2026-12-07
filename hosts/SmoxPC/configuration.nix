@@ -22,6 +22,7 @@
     ../../modules/nixos/development.nix
     ../../modules/nixos/hyprland.nix
     ../../modules/nixos/vintagestory-pr.nix
+    # ../../modules/nixos/pangu.nix
   ];
 
   # Enable the X11 windowing system.
@@ -86,6 +87,16 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = false; # i don't own a printer lmao
+
+  # Battery/power reporting (wireplumber was failing to read UPower).
+  services.upower.enable = true;
+
+  # Prevents "Activation request for 'org.freedesktop.resolve1' failed" and
+  # gives NetworkManager a caching DNS resolver.
+  services.resolved.enable = true;
+
+  # The power-profiles-daemon package was installed without its service.
+  services.power-profiles-daemon.enable = true;
 
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
@@ -158,7 +169,6 @@
   nix.settings = {
     substituters = [
       # "https://attic.xuyh0120.win/lantian"
-      "https://cache.garnix.io"
       "https://hyprland.cachix.org"
       "https://cache.nixos-cuda.org"
     ];
@@ -170,7 +180,6 @@
     trusted-public-keys = [
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       # "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
-      "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
   };

@@ -41,7 +41,7 @@ bind_dispatch(mainMod, "O", hl.dsp.dpms({ action = "disable" }))
 
 -- Screenshots
 bind_exec("", "Print", "grimblast copy area")
-bind_exec(mainMod .. " SHIFT", "S", "grimblast copy area")
+bind_exec(mainMod .. " SHIFT", "S", "hyprscreenshot --stdout | wl-copy")
 
 -- Lock
 bind_exec(mainMod, "L", "hyprlock")

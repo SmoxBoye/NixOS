@@ -10,4 +10,8 @@
   # Enable networking
   networking.networkmanager.enable = true;
   networking.enableIPv6 = true;
+
+  # Mullvad is networking, right?
+  services.mullvad-vpn.enable = true;
+  services.mullvad-vpn.gui.enable = true;
 }

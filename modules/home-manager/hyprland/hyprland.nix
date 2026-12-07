@@ -1,20 +1,11 @@
 {
   config,
   pkgs,
-  inputs,
   ...
 }:
-
-let
-  hyprnix = inputs.hyprnix.packages.${pkgs.stdenv.hostPlatform.system};
-
-in
 {
   wayland.windowManager.hyprland = {
     enable = true;
-    # Set flake package
-    package = hyprnix.hyprland;
-    portalPackage = hyprnix.xdg-desktop-portal-hyprland;
     xwayland.enable = true;
 
     systemd = {
@@ -66,30 +57,19 @@ in
     enable = true;
     settings = {
       general = {
-        # lock_cmd = "pidof hyprlock || hyprlock";
-        lock_cmd = "loginctl kill-user $(whoami)";
+        lock_cmd = "pidof hyprlock || hyprlock";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch dpms on";
+        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'";
       };
       listener = [
-        {
-          timeout = 150; # 2.5 min
-          on-timeout = "brightnessctl -s set 10";
-          on-resume = "brightnessctl -r";
-        }
-        # {
-        #   timeout = 150; # 2.5 min
-        #   on-timeout = "brightnessctl -sd rgb:kbd_backlight set 0"; # Turn off keyboard backlight
-        #   on-resume = "brightnessctl -rd rgb:kbd_backlight"; # Turn on keyboard backlight
-        # }
         # {
         #   timeout = 300; # 5 min
         #   on-timeout = "loginctl lock-session";
         # }
         {
           timeout = 330; # 5.5 min
-          on-timeout = "hyprctl dispatch dpms off"; # screen off when timeout has passed
-          on-resume = "hyprctl dispatch dpms on && brightnessctl -r"; # screen on when activity is detected after timeout has fired.
+          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'"; # screen off when timeout has passed
+          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'"; # screen on when activity is detected after timeout has fired.
         }
         # {
         #   timeout = 1800; # 30 min
@@ -139,6 +119,18 @@ in
     };
   };
 
+  services.hyprpolkitagent.enable = true;
+
+  systemd.user.services.hyprpolkitagent = {
+    Unit.ConditionEnvironment = "WAYLAND_DISPLAY";
+    Service = {
+      Restart = "on-failure";
+      RestartSec = 2;
+      Slice = "session.slice";
+      TimeoutStopSec = "5sec";
+    };
+  };
+
   programs.hyprlock = {
     enable = true;
     settings = {
@@ -149,14 +141,11 @@ in
 
       animations = {
         enabled = true;
-        fade_in = {
-          duration = 300;
-          bezier = "easeOutQuint";
-        };
-        fade_out = {
-          duration = 300;
-          bezier = "easeOutQuint";
-        };
+        bezier = "easeOutQuint, 0.22, 1, 0.36, 1";
+        animation = [
+          "fadeIn, 1, 3, easeOutQuint"
+          "fadeOut, 1, 3, easeOutQuint"
+        ];
       };
 
       background = [
@@ -178,7 +167,7 @@ in
           inner_color = "rgb(91, 96, 120)";
           outer_color = "rgb(24, 25, 38)";
           outline_thickness = 5;
-          placeholder_text = "'<span foreground=\"\#\#cad3f5\">Password...</span>'";
+          placeholder_text = ''<span foreground="##cad3f5">Password...</span>'';
           shadow_passes = 2;
         }
       ];

@@ -75,6 +75,7 @@
             "Privacy"
             "Settings"
           ]
+         "Tempo" 
         ];
       };
       settings = {

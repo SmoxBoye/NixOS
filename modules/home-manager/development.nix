@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
@@ -12,7 +17,7 @@
     kdePackages.qtdeclarative
     beamMinimal28Packages.elixir_1_19
 
-    godot
+    # godot
 
     nodejs # i thought i would never see the day honestly
     prettier
@@ -23,10 +28,25 @@
     yt-dlp
     ripgrep
 
-    llama-cpp
+    # llama-cpp
 
-    android-studio
-    android-tools
+    # android-studio
+    # android-tools
+    opencode
+
+    # nvim wrapper from the nvim-config flake: neovim + its runtime tools.
+    # Do not also install pkgs.neovim; both provide bin/nvim and
+    # home-manager-path has ignoreCollisions = false.
+    inputs.nvim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
+    gcc
+    fd
+    fzf
+    via
+    vial
+    qmk
+    qmk-udev-rules
+    qmk_hid
+    antigravity-cli
   ];
 
   # Clone dotfiles repo to home directory
@@ -67,7 +87,7 @@
     };
     bashrcExtra = ''
       hyprreload() {
-        pkill "$1" && hyprctl dispatch exec "$1"
+        pkill "$1" && hyprctl dispatch 'hl.exec_cmd("$1")'
       }
 
       ns() {
@@ -98,7 +118,7 @@
   };
 
   programs.vscode = {
-    enable = true;
+    enable = false;
     package = pkgs.vscode.fhs;
   };
 
