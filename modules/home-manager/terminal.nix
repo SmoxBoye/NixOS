@@ -13,6 +13,7 @@
     settings = {
       font_family = "JetBrainsMono Nerd Font";
       font_size = "16";
+      remember_window_size = false;
     };
     themeFile = "Catppuccin-Mocha";
   };
