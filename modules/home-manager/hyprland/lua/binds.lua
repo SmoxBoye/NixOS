@@ -36,12 +36,7 @@ bind_dispatch(mainMod, "W", hl.dsp.window.float({ action = "toggle" }))
 bind_exec(mainMod, "B", "firefox")
 -- bind_exec(mainMod, "G", "myna")
 
-local dpms_timer = nil
-bind_dispatch(mainMod, "P", function()
-  dpms_timer = hl.timer(function()
-    hl.dispatch(hl.dsp.dpms({ action = "disable" }))
-  end, { timeout = 500, type = "oneshot" })
-end, { release = true })
+bind_exec(mainMod, "P", [[sleep 0.5 && hyprctl dispatch 'hl.dsp.dpms({ action = "disable" })']], { release = true })
 bind_dispatch(mainMod, "O", hl.dsp.dpms({ action = "enable" }))
 
 -- Screenshots
