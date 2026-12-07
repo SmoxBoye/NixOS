@@ -6,6 +6,8 @@
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    # Portal is already managed at the NixOS level (programs.hyprland.enable).
+    portalPackage = null;
     xwayland.enable = true;
 
     systemd = {
