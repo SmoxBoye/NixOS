@@ -34,10 +34,10 @@ bind_exec(mainMod, "E", "dolphin")
 bind_dispatch(mainMod, "F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 bind_dispatch(mainMod, "W", hl.dsp.window.float({ action = "toggle" }))
 bind_exec(mainMod, "B", "firefox")
-bind_exec(mainMod, "G", "myna")
-    
+-- bind_exec(mainMod, "G", "myna")
+
 bind_dispatch(mainMod, "P", hl.dsp.dpms({ action = "disable" }))
-bind_dispatch(mainMod, "O", hl.dsp.dpms({ action = "disable" }))
+bind_dispatch(mainMod, "O", hl.dsp.dpms({ action = "enable" }))
 
 -- Screenshots
 bind_exec("", "Print", "grimblast copy area")
@@ -81,6 +81,6 @@ bind_dispatch(mainMod, "mouse:272", hl.dsp.window.drag(), { mouse = true })
 bind_dispatch(mainMod, "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Non-consuming global shortcut
-hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("quickshell:toggle-doors"), { non_consuming = true })
+-- hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("quickshell:toggle-doors"), { non_consuming = true })
 
 return true
