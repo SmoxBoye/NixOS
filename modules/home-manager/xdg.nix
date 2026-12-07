@@ -106,7 +106,7 @@ in
         "application/x-terminal-emulator" = "kitty.desktop";
         # Preserved from your pre-existing mimeapps.list so HM managing
         # the file doesn't drop them.
-        "x-scheme-handler/discord" = "vesktop.desktop";
+        "x-scheme-handler/discord" = "discord.desktop";
         "x-scheme-handler/sgnl" = "signal.desktop";
         "x-scheme-handler/signalcaptcha" = "signal.desktop";
         "x-scheme-handler/ror2mm" = "r2modman.desktop";
