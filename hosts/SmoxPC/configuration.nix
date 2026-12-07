@@ -21,7 +21,6 @@
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/development.nix
     ../../modules/nixos/hyprland.nix
-    ../../modules/nixos/vintagestory-pr.nix
     # ../../modules/nixos/pangu.nix
   ];
 
