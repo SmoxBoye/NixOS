@@ -33,7 +33,6 @@
     brightnessctl
 
     # Fonts
-    noto-fonts
     corefonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif

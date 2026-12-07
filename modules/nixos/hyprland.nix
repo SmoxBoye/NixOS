@@ -11,8 +11,6 @@
 
   # Essential system packages for Hyprland and Wayland
   environment.systemPackages = with pkgs; [
-    noto-fonts # Font family for proper text rendering
-    font-awesome
     hyprcursor
     inputs.rose-pine-hyprcursor.packages.${pkgs.stdenv.hostPlatform.system}.default
     hyprlang
@@ -23,6 +21,10 @@
   # Font configuration for proper text rendering
   fonts = {
     enableDefaultPackages = true;
+    packages = with pkgs; [
+      noto-fonts # Font family for proper text rendering
+      font-awesome
+    ];
     fontconfig = {
       defaultFonts = {
         serif = [ "Noto Serif" ];
