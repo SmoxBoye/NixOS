@@ -50,12 +50,12 @@ bind_exec(mainMod, "L", "hyprlock")
 hl.bind("code:172", YTMusic.playpause());
 hl.bind("code:173", YTMusic.previous());
 hl.bind("code:171", YTMusic.next());
-hl.bind(mainMod .. " + code:123", YTMusic.volumeup())
-hl.bind(mainMod .. " + code:122", YTMusic.volumedown())
+hl.bind(mainMod .. " + code:123", YTMusic.volumeup(), { repeating = true })
+hl.bind(mainMod .. " + code:122", YTMusic.volumedown(), { repeating = true })
 
 -- Audio
-hl.bind("code:123", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+"));
-hl.bind("code:122", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"));
+hl.bind("code:123", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+"), { repeating = true })
+hl.bind("code:122", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"), { repeating = true })
 
 -- Focus movement
 bind_dispatch(mainMod, "left", hl.dsp.focus({ direction = "l" }))

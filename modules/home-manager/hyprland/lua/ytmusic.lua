@@ -1,7 +1,22 @@
 local YTMusic = {}
 
--- Track the volume state in Lua memory
-local current_vol = 0.1
+-- Track the volume state in Lua memory (lazily initialized from playerctl)
+local current_vol = nil
+
+local function get_current_vol()
+  if current_vol == nil then
+    local handle = io.popen("playerctl -p YoutubeMusic volume 2>/dev/null")
+    if handle then
+      local out = handle:read("*a")
+      handle:close()
+      current_vol = tonumber(out)
+    end
+    if current_vol == nil then
+      current_vol = 0.1
+    end
+  end
+  return current_vol
+end
 
 -- Helper function to calculate a smart step size based on current volume
 local function get_dynamic_step(vol)
@@ -28,18 +43,20 @@ end
 
 function YTMusic.volumeup()
   return function()
-    local step = get_dynamic_step(current_vol)
-    current_vol = math.min(1.0, current_vol + step)
-    
+    local vol = get_current_vol()
+    local step = get_dynamic_step(vol)
+    current_vol = math.min(1.0, vol + step)
+
     hl.dispatch(hl.dsp.exec_cmd(string.format("playerctl -p YoutubeMusic volume %.2f", current_vol)))
   end
 end
 
 function YTMusic.volumedown()
   return function()
-    local step = get_dynamic_step(current_vol)
-    current_vol = math.max(0.0, current_vol - step)
-    
+    local vol = get_current_vol()
+    local step = get_dynamic_step(vol)
+    current_vol = math.max(0.0, vol - step)
+
     hl.dispatch(hl.dsp.exec_cmd(string.format("playerctl -p YoutubeMusic volume %.2f", current_vol)))
   end
 end

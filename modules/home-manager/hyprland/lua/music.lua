@@ -3,20 +3,16 @@ local TARGET_APP_NAME = "pear-desktop" -- Used to launch the app
 local SPECIAL_WORKSPACE = "special:Music"
 local TOGGLE_HOTKEY     = "SUPER + M"
 
-hl.config({
-    windowrule = {
-        { 
-            match = { class = TARGET_APP_CLASS }, 
-            workspace = SPECIAL_WORKSPACE 
-        }
-    }
+hl.window_rule({
+    match = { class = TARGET_APP_CLASS },
+    workspace = SPECIAL_WORKSPACE,
 })
 
 
 local function resize_to_monitor_percent(width_percent, height_percent, target_win)
     return function()
-        -- Get current monitor for the app
-        local monitor = hl.get_monitor(target_win.monitor)
+        -- Get current active monitor (where the app was just moved)
+        local monitor = hl.get_active_monitor()
         if not monitor then return end
 
         local display_width = monitor.width
