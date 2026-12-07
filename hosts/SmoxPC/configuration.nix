@@ -156,32 +156,6 @@
     ];
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-
-  nix.settings = {
-    substituters = [
-      # "https://attic.xuyh0120.win/lantian"
-      "https://hyprland.cachix.org"
-      "https://cache.nixos-cuda.org"
-    ];
-    # trusted-substituters = [
-    #   "https://hyprland.cachix.org"
-    #   "https://attic.xuyh0120.win/lantian"
-    #   "https://cache.garnix.io"
-    # ];
-    trusted-public-keys = [
-      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
-      # "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc="
-      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-    ];
-  };
-
   services.flatpak.enable = true;
 
   # List packages installed in system profile. To search, run:
@@ -192,8 +166,6 @@
     #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     #  wget
   ];
-
-  programs.nix-index.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
