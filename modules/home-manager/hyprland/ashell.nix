@@ -35,7 +35,7 @@
           name = "SolaarBattery";
           icon = "󰍽"; # Or "󰍽" for a mouse icon
           command = "echo Starting";
-          listen_cmd = "/home/smoxboye/.config/ashell/solaar-check.sh";
+          listen_cmd = "${config.xdg.configHome}/ashell/solaar-check.sh";
           # This maps the "alt" field from your JSON to specific icons
           icons = {
             "notification" = "󰍽"; # Icon when connected
@@ -83,7 +83,7 @@
           "Audio"
           "Network"
         ];
-        shutdown_command = "hyprshutdown -t 'Shutting down...' --post-cmd 'systemctl poweroff'";
+        shutdown_cmd = "hyprshutdown -t 'Shutting down...' --post-cmd 'systemctl poweroff'";
         reboot_cmd = "hyprshutdown -t 'Restarting...' --post-cmd 'reboot'";
         remove_airplane_btn = true;
       };
