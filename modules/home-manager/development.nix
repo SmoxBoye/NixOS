@@ -10,7 +10,6 @@
     git
     lazygit
     uv
-    cudaPackages.cudnn
     nil
     nixfmt
     nerd-fonts.jetbrains-mono
@@ -44,7 +43,6 @@
     via
     vial
     qmk
-    qmk-udev-rules
     qmk_hid
     antigravity-cli
   ];
