@@ -69,12 +69,11 @@
       # nbb = "sudo nixos-rebuild boot --flake $NIXCONFDIR";
       # nbu = "sudo nixos-rebuild switch --upgrade --flake $NIXCONFDIR";
       # New nix commands
-      nfu = "sudo nix flake update --flake $NIXCONFDIR";
+      nfu = "nix flake update --flake $NIXCONFDIR";
       nos = "nh os switch $NIXCONFDIR --ask --max-jobs 10";
       nosu = "nh os switch $NIXCONFDIR --update --ask --max-jobs 10";
       nob = "nh os boot $NIXCONFDIR --ask --max-jobs 10";
       nobu = "nh os boot $NIXCONFDIR --ask --update --max-jobs 10";
-      nhs = "nh home switch $NIXCONFDIR --ask";
       nca = "nh clean all -a -k 5 -K 7d --optimise";
       # haha funny
       bruh = "uvx pycowsay Brrrrrrrrrrrrrrrrrrrrrrrr";
@@ -87,7 +86,7 @@
     };
     bashrcExtra = ''
       hyprreload() {
-        pkill "$1" && hyprctl dispatch 'hl.exec_cmd("$1")'
+        pkill "$1" && hyprctl dispatch "hl.dsp.exec_cmd('$1')"
       }
 
       ns() {
